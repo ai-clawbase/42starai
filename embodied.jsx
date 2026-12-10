@@ -5,8 +5,8 @@ function Embodied() {
   const planes = [
     { k: "body",  code: "EM-01", color: "var(--cyan)",   units: "12,840", qps: "—",      glyph: <HumanoidGlyph/>,    nodes: ["Humanoid", "Quadruped", "Workcell arm", "Service bot"] },
     { k: "wear",  code: "EM-02", color: "var(--amber)",  units: "2.1M",   qps: "94K",    glyph: <GlassesGlyph/>,     nodes: ["AR glasses", "Earpiece", "Ring", "Patch"] },
-    { k: "home",  code: "EM-03", color: "var(--violet)", units: "480K",   qps: "1.2M",   glyph: <RoomGlyph/>,        nodes: ["Smart wall", "Desk surface", "Ambient lamp", "ClawClip dock"] },
-    { k: "cloud", code: "EM-04", color: "var(--cyan)",   units: "42",     qps: "9.4M",   glyph: <CloudGlyph/>,       nodes: ["Clawbase cluster", "Public inference", "Edge POP", "Standard registry"] },
+    { k: "home",  code: "EM-03", color: "var(--violet)", units: "480K",   qps: "1.2M",   glyph: <RoomGlyph/>,        nodes: ["Smart wall", "Desk surface", "Ambient lamp", "ClawLego desk"] },
+    { k: "cloud", code: "EM-04", color: "var(--cyan)",   units: "42",     qps: "9.4M",   glyph: <CloudGlyph/>,       nodes: ["Inference cluster", "Public inference", "Edge POP", "Standard registry"] },
   ];
   return (
     <section className="embodied" id="embodied">
@@ -34,7 +34,7 @@ function Embodied() {
             { c: "🛰", a: 115, r: 42, label: "POP" },
             { c: "☁",  a: 160, r: 44, label: "Cloud" },
             { c: "🚗", a: 200, r: 36, label: "Vehicle" },
-            { c: "📎", a: 235, r: 30, label: "ClawClip" },
+            { c: "📱", a: 235, r: 30, label: "Lumi" },
             { c: "🎧", a: 270, r: 26, label: "Earpiece" },
             { c: "🪞", a: 305, r: 33, label: "Mirror" },
           ].map((s, i) => {

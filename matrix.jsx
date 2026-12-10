@@ -4,7 +4,7 @@ function Matrix() {
   const { t } = React.useContext(window.LangContext);
   const products = window.PRODUCTS;
   const planes = window.PLANES;
-  const groups = ["personal", "enterprise", "vertical", "standard", "hardware"];
+  const groups = Object.keys(window.PLANES);
   const planeLabels = window.PLANE_LABELS[window.__LANG__] || window.PLANE_LABELS["zh-CN"];
   return (
     <section className="matrix" id="matrix">

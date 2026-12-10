@@ -21,6 +21,50 @@ function Starfield() {
   );
 }
 
+function ProductFlyout() {
+  const { lang } = useContext(window.LangContext);
+  const products = window.PRODUCTS;
+  const planes = window.PLANES;
+  const groups = Object.keys(window.PLANES);
+  const planeLabels = window.PLANE_LABELS[lang] || window.PLANE_LABELS["zh-CN"];
+  const tp = (id, k) => (window.TP[id] && window.TP[id][lang] && window.TP[id][lang][k]) || "";
+  return (
+    <div className="prod-fly">
+      <div className="prod-fly-grid">
+        {groups.map(g => {
+          const list = products.filter(p => p.plane === g);
+          const plane = planes[g];
+          return (
+            <div key={g} className="prod-fly-col">
+              <div className="prod-fly-col-head" style={{color: plane.hue}}>{planeLabels[g]}</div>
+              <div className="prod-fly-items">
+                {list.map(p => (
+                  <a key={p.id} href={`#${p.id}`} className="prod-fly-item">
+                    <span className="prod-fly-name">{p.name}</span>
+                    <span className="prod-fly-tag">{tp(p.id, "tag")}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function NavProducts({ label }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={"nav-prod" + (open ? " is-open" : "")}
+         onMouseEnter={() => setOpen(true)}
+         onMouseLeave={() => setOpen(false)}>
+      <a href="#matrix">{label}</a>
+      {open && <ProductFlyout />}
+    </div>
+  );
+}
+
 function TopNav() {
   const { t, lang, setLang } = useContext(window.LangContext);
   return (
@@ -33,21 +77,20 @@ function TopNav() {
             <path d="M12 2 L12 6 M12 18 L12 22 M2 12 L6 12 M18 12 L22 12" stroke="currentColor" strokeWidth="1" opacity="0.6" />
           </svg>
         </span>
-        <span className="brand-text"><span className="brand-num">42</span>Star<span className="dim">.ai</span></span>
+        <span className="brand-text"><span className="brand-num">42</span>Star</span>
       </div>
       <nav className="nav-links">
         <a href="#vision">{t("nav_vision")}</a>
         <a href="#embodied">{t("nav_embodied")}</a>
         <a href="#constellation">{t("nav_constellation")}</a>
-        <a href="#matrix">{t("nav_matrix")}</a>
+        <NavProducts label={t("nav_matrix")} />
         <a href="#manifesto">{t("nav_manifesto")}</a>
         <a href="#plans">{t("nav_plans")}</a>
         <a href="#download">{t("nav_download")}</a>
       </nav>
       <div className="nav-right">
         <LangSwitcher lang={lang} setLang={setLang} />
-        <span className="mono dim" style={{fontSize: 11}}>{t("nav_est")}</span>
-        <button className="cta ghost">{t("nav_signin")}</button>
+        <window.AccountButton />
       </div>
     </header>
   );
@@ -113,8 +156,8 @@ function Hero() {
           <div className="kw-strip">
             {t("h_kw").map((k, i) => (
               <React.Fragment key={i}>
-                <span className={"kw" + (i === 2 ? " kw-hot" : "")}>{k}</span>
-                {i < 4 && <span className="kw-sep">/</span>}
+                <span className="kw">{k}</span>
+                {i < t("h_kw").length - 1 && <span className="kw-sep">/</span>}
               </React.Fragment>
             ))}
           </div>
@@ -134,12 +177,12 @@ function Hero() {
             {sub[0]}<span className="cyan">{sub[1]}</span><span className="serif" style={{color:"var(--amber)"}}>{sub[2]}</span>
           </p>
           <div className="hero-ctas">
-            <button className="cta">{t("h_cta1")}</button>
-            <button className="cta ghost">{t("h_cta2")}</button>
+            <a className="cta" href="#constellation" style={{textDecoration:"none"}}>{t("h_cta1")}</a>
+            <a className="cta ghost" href="#manifesto" style={{textDecoration:"none"}}>{t("h_cta2")}</a>
           </div>
 
           <div className="hero-stats">
-            <Stat k={t("h_stat1")} v="13" sub={t("h_stat1s")} />
+            <Stat k={t("h_stat1")} v="2" sub={t("h_stat1s")} />
             <Stat k={t("h_stat2")} v="9.4M" sub={t("h_stat2s")} tick />
             <Stat k={t("h_stat3")} v="2.1M" sub={t("h_stat3s")} />
             <Stat k={t("h_stat4")} v="4 × 2h" sub={t("h_stat4s")} />

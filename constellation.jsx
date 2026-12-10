@@ -9,13 +9,7 @@ function Constellation() {
   const tp = (id, k) => (window.TP[id] && window.TP[id][window.__LANG__] && window.TP[id][window.__LANG__][k]) || "";
 
   const edges = [
-    ["starclaw", "starwork"], ["starclaw", "staryme"],
-    ["starclaw", "clawclip"], ["starclaw", "clawuuid"],
-    ["clawbase", "clawfin"], ["clawbase", "clawtax"],
-    ["clawbase", "clawcoco"], ["clawbase", "clawher"],
-    ["clawpkg", "clawlego"], ["clawuuid", "clawlego"],
-    ["clawbase", "clawpkg"], ["clawbase", "clawuuid"],
-    ["starclaw", "clawpkg"], ["starclaw", "clawlego"],
+    ["clawlego", "lumi"],
   ];
   const byId = Object.fromEntries(products.map(p => [p.id, p]));
   const cur = active ? byId[active] : (hover ? byId[hover] : null);

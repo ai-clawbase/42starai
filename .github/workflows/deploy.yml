@@ -10,9 +10,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      # 只上传 dist/（index.html 等公开文件）；functions/ 里的 /api/auth/* 由 wrangler 自动打包
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: a595d4671caf989f8a5a8514f4e90e8a
-          command: pages deploy . --project-name=42starai --branch=main
+          command: pages deploy dist --project-name=42starai --branch=main

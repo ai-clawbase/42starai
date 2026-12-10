@@ -49,11 +49,6 @@ function Manifesto() {
 function Plans() {
   const { t } = React.useContext(window.LangContext);
   const plans = t("plans");
-  const hrefs = {
-    explorer: "https://app.42star.ai/signup",
-    cyberself: "https://app.42star.ai/checkout?plan=pro",
-    constellation: "https://app.42star.ai/checkout?plan=team",
-  };
   return (
     <section className="plans" id="plans">
       <window.SectionHead idx="07" label={t("s7_label")} caption={t("s7_caption")} />
@@ -74,7 +69,7 @@ function Plans() {
               <ul className="plan-feats">
                 {p.features.map((f, i) => <li key={i}><span>✦</span>{f}</li>)}
               </ul>
-              <a className={"plan-cta" + (feature ? " is-primary" : "")} href={hrefs[p.id]}>{p.cta}</a>
+              <a className={"plan-cta" + (feature ? " is-primary" : "")} href="#account" onClick={(e) => { e.preventDefault(); window.openAuth(); }}>{p.cta}</a>
               {p.note && <div className="plan-note">{p.note}</div>}
             </div>
           );
@@ -95,7 +90,6 @@ function Plans() {
 function Download() {
   const { t } = React.useContext(window.LangContext);
   const items = t("dl");
-  const href = (os) => os === "Web" ? "https://app.clawlego.com" : "https://clawlego.com";
   return (
     <section className="download" id="download">
       <window.SectionHead idx="08" label={t("s8_label")} caption={t("s8_caption")} />
@@ -110,7 +104,8 @@ function Download() {
             <div className="dl-meta">{d.meta}</div>
             <div className="dl-foot">
               <span className="dl-ver">{d.ver}</span>
-              <a className={"dl-btn" + (d.os === "Web" ? " is-primary" : "")} href={href(d.os)}>{d.cta} →</a>
+              <a className={"dl-btn" + (i === 0 ? " is-primary" : "")} href={d.href || "#account"}
+                 onClick={d.auth ? (e) => { e.preventDefault(); window.openAuth(); } : undefined}>{d.cta} →</a>
             </div>
           </div>
         ))}
@@ -134,8 +129,8 @@ function CTABanner() {
           <p className="dim" style={{maxWidth: 540}}>{t("cta_p")}</p>
         </div>
         <div className="ctab-right">
-          <button className="cta">{t("cta_b1")}</button>
-          <button className="cta ghost">{t("cta_b2")}</button>
+          <button className="cta" onClick={() => window.openAuth()}>{t("cta_b1")}</button>
+          <button className="cta ghost" onClick={() => { location.hash = "download"; }}>{t("cta_b2")}</button>
           <div className="mono mute" style={{fontSize: 11, marginTop: 12}}>{t("cta_note")}</div>
         </div>
       </div>
@@ -161,7 +156,7 @@ function Footer() {
                 <path d="M12 2 L12 6 M12 18 L12 22 M2 12 L6 12 M18 12 L22 12" stroke="currentColor" strokeWidth="1" opacity="0.6"/>
               </svg>
             </span>
-            <span className="brand-text"><span className="brand-num">42</span>Star<span className="dim">.ai</span></span>
+            <span className="brand-text"><span className="brand-num">42</span>Star</span>
           </div>
           <p className="dim" style={{maxWidth: 280, marginTop: 18}}>{t("foot_p")}</p>
           <div className="tag" style={{marginTop: 20}}><span className="dot"></span>{t("foot_obs")}</div>
@@ -218,6 +213,7 @@ function App() {
         <CTABanner />
         <Footer />
       </main>
+      <window.AuthDialog />
     </window.LangContext.Provider>
   );
 }
