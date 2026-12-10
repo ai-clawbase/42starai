@@ -5,7 +5,7 @@ import { render, privacy } from '../src/render.mjs';
 
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
-for (const file of ['site.css', 'client.js', '_headers']) await copyFile(`public/${file}`, `dist/${file}`);
+for (const file of ['site.css', 'client.js', '_headers', 'BingSiteAuth.xml']) await copyFile(`public/${file}`, `dist/${file}`);
 for (const locale of languages) {
   const directory = `dist${locale.path}`;
   await mkdir(directory, { recursive: true });
