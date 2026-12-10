@@ -1,8 +1,11 @@
-name: Deploy to Cloudflare Pages
+name: Check and deploy 42Star
 
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -10,9 +13,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - run: npm install --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
       - name: Deploy to Cloudflare Pages
+        if: github.event_name != 'pull_request'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: a595d4671caf989f8a5a8514f4e90e8a
-          command: pages deploy . --project-name=42starai --branch=main
+          command: pages deploy dist --project-name=42starai --branch=main

@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "42starai",
+  "pages_build_output_dir": "dist",
+  "compatibility_date": "2026-12-10",
+  "vars": {
+    "CLAWLEGO_TENANT": "clawlego",
+    "CLAWLEGO_PLATFORM_DOMAIN": "clawlego.com",
+    "AUTH_ENABLED": "true"
+  }
+  // 邮箱验证码由中台 auth -> mail 发送；注册和登录不需要租户密钥。
+  // 需要调用其他中台服务时才配置 CLAWLEGO_TENANT_KEY（仅后端 Secret）。
+}
