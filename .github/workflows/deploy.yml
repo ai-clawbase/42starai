@@ -1,11 +1,8 @@
-name: Check and deploy 42Star
+name: Deploy to Cloudflare Pages
 
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
-  workflow_dispatch:
 
 jobs:
   deploy:
@@ -17,13 +14,13 @@ jobs:
         with:
           node-version: '22'
 
-      - run: npm install --ignore-scripts
+      - run: npm ci --ignore-scripts
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
 
+      # 只上传 dist/（index.html 等公开文件）；functions/ 里的 /api/auth/* 由 wrangler 自动打包
       - name: Deploy to Cloudflare Pages
-        if: github.event_name != 'pull_request'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
