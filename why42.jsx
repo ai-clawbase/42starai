@@ -1,45 +1,39 @@
-// === Why 42? — cosmic mysteries section ===
+// === Why 42? — verified facts behind the name ===
 
 function Why42() {
-  const { t, lang } = React.useContext(window.LangContext);
+  const { lang } = React.useContext(window.LangContext);
   const FACTS = {
+    "en": [
+      { code: "COMPUTING · ASCII 42", title: "The wildcard asterisk (*)", body: "In ASCII, decimal 42 is the asterisk '*' — the universal wildcard meaning 'match anything' across shells, filesystems, and code." },
+      { code: "OPTICS · 42°",         title: "The angle of a rainbow",    body: "Sunlight refracts and reflects inside a water droplet to emerge at roughly 42° relative to the incoming rays — creating the primary rainbow arc." },
+      { code: "CHEMISTRY · Mo",       title: "Element no. 42 — Molybdenum", body: "Atomic number 42 is molybdenum: strong, heat-resistant, and essential in both high-strength alloys and biological enzymes." },
+      { code: "MATH · 42",            title: "Sum of three cubes",         body: "42 = (-80538738812075974)³ + 80435758145817515³ + 12602123297335631³ — the last number under 100 solved in 2019." },
+      { code: "BIOLOGY · 42°C",       title: "Thermal ceiling",            body: "Around 42°C (107.6°F), critical human proteins begin to denature — a sharp physical boundary for life." },
+      { code: "CULTURE · 1979",       title: "The ultimate answer",        body: "Douglas Adams made 42 the playful answer to life, the universe, and everything — a reminder that asking better questions matters most." },
+    ],
     "zh-CN": [
-      { code: "ASTRO · 042°",  title: "彩虹的角度",        body: "光线在水滴中折射，形成彩虹的最佳出射角为 42°。每一次抬头看见弧光，宇宙都在悄悄回答。" },
-      { code: "PHYSICS · Mo",  title: "钼的原子序数",      body: "元素周期表第 42 号位是钼 (Mo)：硬度、韧性、耐高温。航天、合金、酶催化都靠它撑着。" },
-      { code: "MATH · 42",     title: "三立方数之和",      body: "数论里 42 = (-80538738812075974)³ + 80435758145817515³ + 12602123297335631³。简单数字，藏着 2019 年才解出的庞然方程。" },
-      { code: "LIGHT · 42 lm", title: "蜡烛的尺度",        body: "1 烛光约 12.57 流明；让蜡烛的光在月夜照见你的脸，大约 42 cm 的距离最暖。" },
-      { code: "SETI · 1420 MHz", title: "氢线 ÷ 33.8",       body: "宇宙的‘宇宙背景旋律’氢谱线，正巧落在 1420 兆赫附近——把它折算回辐射温度，约 42 mK 的低噪。" },
-      { code: "LIFE · 42°",    title: "体温的 42°",         body: "哺乳动物体温的上限阈值是 42°C。再高，蛋白质就开始变形。42 是生与非生的分界。" },
-      { code: "TIME · 42 ms",  title: "意识的颗粒",         body: "人脑识别一个面孔大约 42 毫秒。比眨眼短，比一帧画面长。这是我们与世界交握的最短握手。" },
-      { code: "COSMOS · 42",   title: "可观测宇宙",         body: "可观测宇宙的直径约 9.3 × 10²⁶ 米；折算到自然单位，指数末尾常常停在 42 附近。" },
+      { code: "COMPUTING · ASCII 42", title: "通配符星号（*）",         body: "在 ASCII 编码中，十进制 42 正是星号 '*' —— 在命令行、文件系统与代码世界里代表“匹配一切”的通用通配符。" },
+      { code: "OPTICS · 42°",         title: "彩虹的折射角",            body: "阳光在水滴内部发生折射与反射后，以约 42° 的出射角形成主虹弧光。" },
+      { code: "CHEMISTRY · Mo",       title: "第 42 号元素 · 钼",       body: "元素周期表第 42 号位是钼（Mo），兼具高强度与耐高温特性，广泛用于合金制造与生物酶催化。" },
+      { code: "MATH · 42",            title: "三立方数之和",            body: "42 = (-80538738812075974)³ + 80435758145817515³ + 12602123297335631³，是 100 以内最后一个在 2019 年被解出的数论难题。" },
+      { code: "BIOLOGY · 42°C",       title: "生命的热力学边界",        body: "约 42°C 是人体关键蛋白质开始变性的临界温度，是生命系统的物理上限之一。" },
+      { code: "CULTURE · 1979",       title: "终极答案的隐喻",          body: "道格拉斯·亚当斯在《银河系漫游指南》中把 42 写成了终极答案——提醒我们真正重要的是提出更好的问题。" },
     ],
     "zh-TW": [
-      { code: "ASTRO · 042°",  title: "彩虹的角度",        body: "光線在水滴中折射，形成彩虹的最佳出射角為 42°。每一次抬頭看見弧光，宇宙都在悄悄回答。" },
-      { code: "PHYSICS · Mo",  title: "鉬的原子序數",      body: "元素週期表第 42 號位是鉬 (Mo)：硬度、韌性、耐高溫。航天、合金、酶催化都靠它撐著。" },
-      { code: "MATH · 42",     title: "三立方數之和",      body: "數論裡 42 = (-80538738812075974)³ + 80435758145817515³ + 12602123297335631³。簡單數字，藏著 2019 年才解出的龐然方程。" },
-      { code: "LIGHT · 42 lm", title: "蠟燭的尺度",        body: "1 燭光約 12.57 流明；讓蠟燭的光在月夜照見你的臉，大約 42 cm 的距離最暖。" },
-      { code: "SETI · 1420 MHz", title: "氫線 ÷ 33.8",       body: "宇宙的氫譜線正巧落在 1420 兆赫附近——把它折算回輻射溫度，約 42 mK 的低噪。" },
-      { code: "LIFE · 42°",    title: "體溫的 42°",         body: "哺乳動物體溫的上限閾值是 42°C。再高，蛋白質就開始變形。42 是生與非生的分界。" },
-      { code: "TIME · 42 ms",  title: "意識的顆粒",         body: "人腦辨識一個面孔大約 42 毫秒。比眨眼短，比一幀畫面長。" },
-      { code: "COSMOS · 42",   title: "可觀測宇宙",         body: "可觀測宇宙的直徑約 9.3 × 10²⁶ 米；折算到自然單位，指數末尾常常停在 42 附近。" },
-    ],
-    "en": [
-      { code: "ASTRO · 042°",  title: "The angle of a rainbow",    body: "Sunlight refracts inside a raindrop and emerges at 42°. Every time a rainbow appears, the cosmos quietly answers." },
-      { code: "PHYSICS · Mo",  title: "Element no. 42 — Molybdenum", body: "Hard, tough, heat-stubborn. It holds together rockets, alloys, and the enzymes that hold you together." },
-      { code: "MATH · 42",     title: "Sum of three cubes",         body: "42 = (-80538738812075974)³ + 80435758145817515³ + 12602123297335631³ — a 2019 result for a deceptively simple number." },
-      { code: "LIGHT · 42 lm", title: "Candle-scale",               body: "A candle is ~12.57 lumens. To see a face by candlelight on a moonless night, ~42 cm is the warmest distance." },
-      { code: "SETI · 1420 MHz", title: "Hydrogen line ÷ 33.8",      body: "The universe hums at the 1420 MHz hydrogen line. Convert it to brightness temperature and ~42 mK of noise floor stays." },
-      { code: "LIFE · 42°",    title: "The 42° of body heat",        body: "Mammals tap out at 42°C. Past that, proteins unfold. 42 is the seam between living and not." },
-      { code: "TIME · 42 ms",  title: "A grain of consciousness",    body: "The brain recognises a face in ~42 ms. Shorter than a blink, longer than a frame. The shortest handshake with the world." },
-      { code: "COSMOS · 42",   title: "The observable universe",     body: "Diameter ≈ 9.3 × 10²⁶ m. In natural units, the exponent keeps settling near 42." },
+      { code: "COMPUTING · ASCII 42", title: "萬用字元星號（*）",       body: "在 ASCII 編碼中，十進位 42 正是星號 '*' —— 在命令列、檔案系統與程式世界裡代表「匹配一切」的通用萬用字元。" },
+      { code: "OPTICS · 42°",         title: "彩虹的折射角",            body: "陽光在水滴內部發生折射與反射後，以約 42° 的出射角形成主虹弧光。" },
+      { code: "CHEMISTRY · Mo",       title: "第 42 號元素 · 鉬",       body: "元素週期表第 42 號位是鉬（Mo），兼具高強度與耐高溫特性，廣泛用於合金製造與生物酶催化。" },
+      { code: "MATH · 42",            title: "三立方數之和",            body: "42 = (-80538738812075974)³ + 80435758145817515³ + 12602123297335631³，是 100 以內最後一個在 2019 年被解出的數論難題。" },
+      { code: "BIOLOGY · 42°C",       title: "生命的熱力學邊界",        body: "約 42°C 是人體關鍵蛋白質開始變性的臨界溫度，是生命系統的物理上限之一。" },
+      { code: "CULTURE · 1979",       title: "終極答案的隱喻",          body: "道格拉斯·亞當斯在《銀河便車指南》中把 42 寫成了終極答案——提醒我們真正重要的是提出更好的問題。" },
     ],
   };
   const facts = FACTS[lang] || FACTS["en"];
   const HEAD = {
-    "zh-CN": { label: "为什么是 42", caption: "宇宙留下的一组同名签到。", lead: "42 不是我们起的名字。是宇宙在 N 个独立的角落都写下的同一个数字——我们只是把它做成了可以调用的产品。" },
-    "zh-TW": { label: "為什麼是 42", caption: "宇宙留下的一組同名簽到。", lead: "42 不是我們起的名字。是宇宙在 N 個獨立的角落都寫下的同一個數字——我們只是把它做成了可以呼叫的產品。" },
-    "en":    { label: "WHY 42", caption: "A set of cosmic name-collisions.", lead: "We didn't pick the number. The universe wrote 42 down in many independent corners — we just turned it into something you can call()." },
-  }[lang] || { label: "WHY 42", caption: "A set of cosmic name-collisions.", lead: "" };
+    "en":    { label: "WHY 42", caption: "Why we named the company 42Star.", lead: "In computing, 42 is ASCII '*' — the wildcard that stands for whatever you need next. That is the spirit behind our personal agent software." },
+    "zh-CN": { label: "为什么是 42", caption: "42Star 名字背后的由来。", lead: "在计算机世界里，ASCII 42 是星号 '*' —— 代表按需适配一切的通配符，这也是我们打造个人 Agent 软件的出发点。" },
+    "zh-TW": { label: "為什麼是 42", caption: "42Star 名字背後的由來。", lead: "在電腦世界裡，ASCII 42 是星號 '*' —— 代表依需適配一切的萬用字元，這也是我們打造個人 Agent 軟體的出發點。" },
+  }[lang] || { label: "WHY 42", caption: "Why we named the company 42Star.", lead: "" };
 
   return (
     <section className="why42" id="why42">
@@ -54,19 +48,6 @@ function Why42() {
             <p className="why-body">{f.body}</p>
           </article>
         ))}
-      </div>
-
-      <div className="why-orbit" aria-hidden>
-        <svg viewBox="0 0 1200 300" preserveAspectRatio="none">
-          {Array.from({length: 42}).map((_, i) => {
-            const x = (i / 41) * 1200;
-            const y = 150 + Math.sin(i * 0.7) * 60;
-            return <circle key={i} cx={x} cy={y} r={i === 21 ? 6 : 2} fill={i === 21 ? "var(--cyan)" : "var(--fg-mute)"} opacity={i === 21 ? 1 : 0.5}/>;
-          })}
-          <path d="M 0 150 Q 600 30, 1200 150" fill="none" stroke="var(--cyan)" strokeWidth="0.5" opacity="0.4" strokeDasharray="4 6"/>
-          <text x="600" y="60" textAnchor="middle" fontFamily="Instrument Serif" fontStyle="italic" fontSize="56" fill="var(--cyan)" opacity="0.9">42</text>
-          <text x="600" y="92" textAnchor="middle" fontFamily="JetBrains Mono" fontSize="11" letterSpacing="3" fill="var(--fg-mute)">THE NUMBER · INDEX 21 OF 42</text>
-        </svg>
       </div>
     </section>
   );

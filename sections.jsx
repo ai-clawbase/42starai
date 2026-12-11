@@ -79,9 +79,9 @@ function CyberSelf() {
   const { t } = React.useContext(window.LangContext);
   const orbits = [
     { r: 38, speed: 22, agents: [
-      { name: "Health", ang: 0 }, { name: "Calendar", ang: 120 }, { name: "Inbox", ang: 240 }] },
+      { name: "Notes", ang: 0 }, { name: "Calendar", ang: 120 }, { name: "Inbox", ang: 240 }] },
     { r: 56, speed: 36, agents: [
-      { name: "Finance", ang: 30 }, { name: "Home", ang: 110 }, { name: "Learning", ang: 200 }, { name: "Travel", ang: 290 }] },
+      { name: "Projects", ang: 30 }, { name: "Learning", ang: 110 }, { name: "Finance", ang: 200 }, { name: "Travel", ang: 290 }] },
     { r: 76, speed: 60, agents: [
       { name: "Research", ang: 20 }, { name: "Code", ang: 95 }, { name: "Writing", ang: 175 }, { name: "Comms", ang: 250 }, { name: "Memory", ang: 320 }] },
   ];

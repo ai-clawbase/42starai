@@ -105,9 +105,15 @@ function AuthDialog() {
         )}
         <p className={"auth-msg" + (msg.err ? " is-err" : "")} role="status" aria-live="polite">{msg.text}</p>
         {!user && (
-          <p className="auth-legal">
-            {t("au_legal_pre")}<a href="/terms/">{t("foot_terms")}</a>{t("au_legal_and")}<a href="/privacy/">{t("foot_privacy")}</a>{t("au_legal_post")}
-          </p>
+          <div className="auth-legal">
+            <p style={{margin: "0 0 8px"}}>
+              {t("au_need_invite")}{" "}
+              <a href={`mailto:${window.COMPANY.email}?subject=42Star%20Early%20Access%20Request`}>{window.COMPANY.email}</a>
+            </p>
+            <p style={{margin: 0}}>
+              {t("au_legal_pre")}<a href="/terms/">{t("foot_terms")}</a>{t("au_legal_and")}<a href="/privacy/">{t("foot_privacy")}</a>{t("au_legal_post")}
+            </p>
+          </div>
         )}
       </div>
     </div>

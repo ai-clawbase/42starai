@@ -5,10 +5,10 @@ function Embodied() {
   const stages = t("eb_stages") || {};
   const plats = t("eb_plats") || {};
   const planes = [
-    { k: "home",  code: "SF-01", color: "var(--cyan)",   glyph: <RoomGlyph/>,     nodes: ["ClawLego macOS", "Local workspaces", "Portable USB edition", "File-first context"] },
-    { k: "cloud", code: "SF-02", color: "var(--amber)",  glyph: <CloudGlyph/>,    nodes: ["Lumi iOS app", "Unified 42Star account", "Voice & daily capture", "Task handoff"] },
-    { k: "wear",  code: "SF-03", color: "var(--violet)", glyph: <GlassesGlyph/>,  nodes: ["Audio companions", "Quick voice capture", "Ambient prompts", "Hands-free triggers"] },
-    { k: "body",  code: "SF-04", color: "var(--cyan)",   glyph: <HumanoidGlyph/>, nodes: ["Portable agent identity", "Spatial interfaces", "Local device runtime", "Open hardware specs"] },
+    { k: "home",  code: "SF-01", color: "var(--cyan)",   glyph: <RoomGlyph/>,    nodes: ["ClawLego macOS", "Local workspaces", "Portable USB edition", "File-first context"] },
+    { k: "cloud", code: "SF-02", color: "var(--amber)",  glyph: <CloudGlyph/>,   nodes: ["Lumi iOS app", "Unified 42Star account", "Voice & daily capture", "Task handoff"] },
+    { k: "wear",  code: "SF-03", color: "var(--violet)", glyph: <GlassesGlyph/>, nodes: ["Audio companions", "Quick voice capture", "Ambient reminders", "Hands-free triggers"] },
+    { k: "body",  code: "SF-04", color: "var(--cyan)",   glyph: <RuntimeGlyph/>, nodes: ["Portable agent identity", "Model-agnostic runtime", "Local tool plugins", "Open file conventions"] },
   ];
   return (
     <section className="embodied" id="embodied">
@@ -33,7 +33,7 @@ function Embodied() {
             { a: 135, r: 42, label: "Cloud" },
             { a: 195, r: 30, label: "Lumi" },
             { a: 245, r: 35, label: "Sync" },
-            { a: 305, r: 40, label: "Spatial" },
+            { a: 305, r: 40, label: "SDK" },
           ].map((s, i) => {
             const x = 50 + Math.cos(s.a * Math.PI / 180) * s.r;
             const y = 50 + Math.sin(s.a * Math.PI / 180) * s.r;
@@ -71,18 +71,18 @@ function Embodied() {
   );
 }
 
-function HumanoidGlyph() {
-  const c = { fill: "none", stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round" };
+function RuntimeGlyph() {
+  const c = { fill: "none", stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round", strokeLinejoin: "round" };
   return (
     <svg viewBox="0 0 48 48" width="44" height="44">
-      <circle cx="24" cy="10" r="5" {...c}/>
-      <line x1="24" y1="15" x2="24" y2="32" {...c}/>
-      <line x1="24" y1="20" x2="14" y2="26" {...c}/>
-      <line x1="24" y1="20" x2="34" y2="26" {...c}/>
-      <line x1="24" y1="32" x2="18" y2="44" {...c}/>
-      <line x1="24" y1="32" x2="30" y2="44" {...c}/>
-      <circle cx="14" cy="26" r="1.2" fill="currentColor"/>
-      <circle cx="34" cy="26" r="1.2" fill="currentColor"/>
+      <rect x="8" y="8" width="32" height="32" rx="3" {...c}/>
+      <rect x="16" y="16" width="16" height="16" rx="1" {...c} opacity="0.7"/>
+      <line x1="16" y1="4" x2="16" y2="8" {...c}/>
+      <line x1="24" y1="4" x2="24" y2="8" {...c}/>
+      <line x1="32" y1="4" x2="32" y2="8" {...c}/>
+      <line x1="16" y1="40" x2="16" y2="44" {...c}/>
+      <line x1="24" y1="40" x2="24" y2="44" {...c}/>
+      <line x1="32" y1="40" x2="32" y2="44" {...c}/>
     </svg>
   );
 }

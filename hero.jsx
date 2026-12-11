@@ -184,7 +184,7 @@ function Hero() {
 
           <div className="hero-stats">
             <Stat k={t("h_stat1")} v="2" sub={t("h_stat1s")} />
-            <Stat k={t("h_stat2")} v="100%" sub={t("h_stat2s")} />
+            <Stat k={t("h_stat2")} v="Local" sub={t("h_stat2s")} />
             <Stat k={t("h_stat3")} v="1" sub={t("h_stat3s")} />
             <Stat k={t("h_stat4")} v="4 × 2h" sub={t("h_stat4s")} />
           </div>

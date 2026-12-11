@@ -240,6 +240,13 @@ function App() {
     document.documentElement.lang = lang;
     try { localStorage.setItem("42star.lang", lang); } catch (e) {}
   }, [lang]);
+  React.useEffect(() => {
+    const hash = window.location.hash;
+    if (hash && hash.length > 1) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    }
+  }, []);
   window.__LANG__ = lang;
   const setLang = (v) => setLangState(v);
   const t = (k) => { const d = window.T[lang] || window.T["en"]; return d[k] !== undefined ? d[k] : k; };

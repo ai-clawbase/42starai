@@ -85,7 +85,7 @@ function Constellation() {
           {cur && (
             <div className="const-detail">
               <div className="mono upper" style={{color: planes[cur.plane].hue, fontSize: 11}}>
-                {planeLabels[cur.plane]} · {cur.form}
+                {planeLabels[cur.plane]} · {cur.code}
               </div>
               <h3 className="serif">{cur.name}</h3>
               <div className="mono dim" style={{marginTop: -8, marginBottom: 16, fontSize: 12}}>{tp(cur.id, "tag")}</div>
