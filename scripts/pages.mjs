@@ -541,7 +541,8 @@ ${urls}
 }
 
 export function renderRedirects() {
-  return `/privacy-policy /privacy/ 301
+  return `https://www.42star.ai/* https://42star.ai/:splat 301
+/privacy-policy /privacy/ 301
 /privacy.html /privacy/ 301
 /delete-account /privacy/ 301
 /terms-of-service /terms/ 301
