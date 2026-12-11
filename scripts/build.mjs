@@ -47,6 +47,16 @@ for (const file of ORDERED_SOURCES) {
 const appJs = compiledChunks.join('\n');
 await writeFile('dist/assets/app.js', appJs, 'utf8');
 
+// 1b. Pre-compile legal-i18n.js for static legal & support page language sync
+const legalI18nSrc = await readFile('legal-i18n.js', 'utf8');
+const legalI18nRes = await transform(legalI18nSrc, {
+  loader: 'js',
+  target: 'es2020',
+  sourcefile: 'legal-i18n.js',
+  minify: true,
+});
+await writeFile('dist/assets/legal-i18n.js', legalI18nRes.code, 'utf8');
+
 // 2. Minify styles.css via esbuild
 const cssResult = await build({
   entryPoints: ['styles.css'],
@@ -61,6 +71,7 @@ await writeFile('dist/assets/styles.css', stylesCss, 'utf8');
 // Short content hash for clean cache busting
 const assetVersion = createHash('sha256')
   .update(appJs)
+  .update(legalI18nRes.code)
   .update(stylesCss)
   .digest('hex')
   .slice(0, 8);

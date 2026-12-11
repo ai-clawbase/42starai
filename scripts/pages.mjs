@@ -183,7 +183,7 @@ const LEGAL_CSS = `
 .legal-nav-active { color: var(--cyan) !important; border-bottom-color: var(--cyan) !important; }
 `;
 
-function renderLegalPage({ slug, title, kicker, description, activePath, metaItems, extraHead = '', bodyHtml, assetVersion }) {
+function renderLegalPage({ pageKey, slug, title, kicker, description, activePath, metaItems, extraHead = '', bodyHtml, assetVersion }) {
   const canonical = `${SITE.domain}${slug}`;
   const safeTitle = esc(title);
   const safeDesc = esc(description);
@@ -210,7 +210,7 @@ ${FONTS}
 <style>${LEGAL_CSS}</style>
 ${extraHead}
 </head>
-<body>
+<body data-legal-page="${pageKey}">
   <div class="ambient"></div>
   <header class="topnav">
     <a href="/" class="brand" style="text-decoration:none; color:inherit;">
@@ -223,21 +223,22 @@ ${extraHead}
       </span>
       <span class="brand-text"><span class="brand-num">42</span>Star</span>
     </a>
-    <nav class="nav-links">
+    <nav id="legal-nav" class="nav-links">
       ${nav.map(n => `<a href="${n.href}"${n.href === activePath ? ' class="legal-nav-active"' : ''}>${n.label}</a>`).join('\n      ')}
     </nav>
     <div class="nav-right">
-      <a class="nav-account" href="/" style="text-decoration:none;">← 42Star.ai</a>
+      <span id="legal-lang-mount"></span>
+      <a id="legal-back" class="nav-account" href="/" style="text-decoration:none;">← 42Star.ai</a>
     </div>
   </header>
 
   <main class="legal-shell">
-    <div class="legal-kicker">${kicker}</div>
-    <h1 class="legal-title">${safeTitle}</h1>
-    <div class="legal-meta">
+    <div id="legal-kicker" class="legal-kicker">${kicker}</div>
+    <h1 id="legal-title" class="legal-title">${safeTitle}</h1>
+    <div id="legal-meta" class="legal-meta">
       ${metaItems.map(item => `<span>${item}</span>`).join('\n      ')}
     </div>
-    <article class="legal-body">
+    <article id="legal-body" class="legal-body">
       ${bodyHtml}
     </article>
   </main>
@@ -245,9 +246,9 @@ ${extraHead}
   <footer class="footer" style="padding-top:32px;">
     <hr class="hairline" style="margin:0 0 24px;" />
     <div class="foot-bot mono dim">
-      <span>© ${SITE.copyrightYear} ${SITE.legalName} All rights reserved.</span>
+      <span id="legal-foot-copy">© ${SITE.copyrightYear} ${SITE.legalName} All rights reserved.</span>
       <span>${SITE.address}</span>
-      <span class="foot-legal-links">
+      <span id="legal-foot-links" class="foot-legal-links">
         <a href="/privacy/">Privacy Policy</a>
         <span class="mute">·</span>
         <a href="/terms/">Terms of Service</a>
@@ -258,6 +259,7 @@ ${extraHead}
       </span>
     </div>
   </footer>
+  <script defer src="/assets/legal-i18n.js?v=${assetVersion}"></script>
 </body>
 </html>
 `;
@@ -277,6 +279,7 @@ export function renderStaticPages({ assetVersion }) {
   ];
 
   const privacy = renderLegalPage({
+    pageKey: 'privacy',
     slug: '/privacy/',
     activePath: '/privacy/',
     kicker: 'LEGAL · PRIVACY',
@@ -345,6 +348,7 @@ export function renderStaticPages({ assetVersion }) {
   });
 
   const terms = renderLegalPage({
+    pageKey: 'terms',
     slug: '/terms/',
     activePath: '/terms/',
     kicker: 'LEGAL · TERMS',
@@ -408,6 +412,7 @@ export function renderStaticPages({ assetVersion }) {
   });
 
   const refund = renderLegalPage({
+    pageKey: 'refund',
     slug: '/refund/',
     activePath: '/refund/',
     kicker: 'LEGAL · BILLING',
@@ -441,6 +446,7 @@ export function renderStaticPages({ assetVersion }) {
   });
 
   const support = renderLegalPage({
+    pageKey: 'support',
     slug: '/support/',
     activePath: '/support/',
     kicker: 'COMPANY · SUPPORT',
@@ -490,6 +496,7 @@ export function renderStaticPages({ assetVersion }) {
   });
 
   const notFound = renderLegalPage({
+    pageKey: '404',
     slug: '/404.html',
     activePath: '',
     kicker: 'HTTP · 404',

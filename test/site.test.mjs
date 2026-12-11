@@ -50,7 +50,7 @@ test('homepage HTML is English-first, no-JS readable, and includes Delaware enti
   }
 });
 
-test('all static legal, support, and 404 pages meet Apple and D&B compliance checks', () => {
+test('all static legal, support, and 404 pages meet Apple and D&B compliance checks', async () => {
   const pages = renderStaticPages({ assetVersion: 'test' });
   assert.deepEqual(Object.keys(pages).sort(), [
     '404.html',
@@ -63,10 +63,24 @@ test('all static legal, support, and 404 pages meet Apple and D&B compliance che
     assert.ok(html.includes(SITE.legalName), `${name} missing legal entity`);
     assert.ok(html.includes(SITE.address), `${name} missing registered address`);
     assert.ok(html.includes(SITE.email), `${name} missing support email`);
+    assert.ok(html.includes('/assets/legal-i18n.js?v=test'), `${name} missing legal-i18n.js`);
+    assert.doesNotMatch(html, /[\u4e00-\u9fff]/, `${name} raw HTML must remain pure English for crawlers`);
     assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>/g, ''), /&(?!amp;|lt;|gt;|quot;|#)/, `${name} contains unescaped ampersand`);
     for (const re of FORBIDDEN) {
       assert.doesNotMatch(html, re, `${name} matched forbidden pattern ${re}`);
     }
+  }
+  const legalI18n = await readFile('legal-i18n.js', 'utf8');
+  for (const key of ['privacy:', 'terms:', 'refund:', 'support:', "'404':"]) {
+    assert.ok(legalI18n.includes(key), `legal-i18n.js missing ${key}`);
+  }
+  assert.ok(legalI18n.includes(SITE.legalName));
+  assert.ok(legalI18n.includes(SITE.address));
+  assert.ok(legalI18n.includes(SITE.email));
+  assert.ok(legalI18n.includes('$19.90'));
+  assert.ok(legalI18n.includes('$500'));
+  for (const re of FORBIDDEN) {
+    assert.doesNotMatch(legalI18n, re, `legal-i18n.js matched forbidden pattern ${re}`);
   }
   for (const policy of ['privacy/index.html', 'terms/index.html', 'refund/index.html']) {
     assert.ok(pages[policy].includes('Effective Date: June 25, 2026'), `${policy} missing effective date`);
