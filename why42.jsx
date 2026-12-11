@@ -34,12 +34,12 @@ function Why42() {
       { code: "COSMOS · 42",   title: "The observable universe",     body: "Diameter ≈ 9.3 × 10²⁶ m. In natural units, the exponent keeps settling near 42." },
     ],
   };
-  const facts = FACTS[lang] || FACTS["zh-CN"];
+  const facts = FACTS[lang] || FACTS["en"];
   const HEAD = {
     "zh-CN": { label: "为什么是 42", caption: "宇宙留下的一组同名签到。", lead: "42 不是我们起的名字。是宇宙在 N 个独立的角落都写下的同一个数字——我们只是把它做成了可以调用的产品。" },
     "zh-TW": { label: "為什麼是 42", caption: "宇宙留下的一組同名簽到。", lead: "42 不是我們起的名字。是宇宙在 N 個獨立的角落都寫下的同一個數字——我們只是把它做成了可以呼叫的產品。" },
     "en":    { label: "WHY 42", caption: "A set of cosmic name-collisions.", lead: "We didn't pick the number. The universe wrote 42 down in many independent corners — we just turned it into something you can call()." },
-  }[lang] || {};
+  }[lang] || { label: "WHY 42", caption: "A set of cosmic name-collisions.", lead: "" };
 
   return (
     <section className="why42" id="why42">

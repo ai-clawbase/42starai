@@ -104,6 +104,11 @@ function AuthDialog() {
           </form>
         )}
         <p className={"auth-msg" + (msg.err ? " is-err" : "")} role="status" aria-live="polite">{msg.text}</p>
+        {!user && (
+          <p className="auth-legal">
+            {t("au_legal_pre")}<a href="/terms/">{t("foot_terms")}</a>{t("au_legal_and")}<a href="/privacy/">{t("foot_privacy")}</a>{t("au_legal_post")}
+          </p>
+        )}
       </div>
     </div>
   );

@@ -21,12 +21,12 @@ function Starfield() {
   );
 }
 
-function ProductFlyout() {
+function ProductFlyout({ onPick }) {
   const { lang } = useContext(window.LangContext);
   const products = window.PRODUCTS;
   const planes = window.PLANES;
   const groups = Object.keys(window.PLANES);
-  const planeLabels = window.PLANE_LABELS[lang] || window.PLANE_LABELS["zh-CN"];
+  const planeLabels = window.PLANE_LABELS[lang] || window.PLANE_LABELS["en"];
   const tp = (id, k) => (window.TP[id] && window.TP[id][lang] && window.TP[id][lang][k]) || "";
   return (
     <div className="prod-fly">
@@ -39,7 +39,7 @@ function ProductFlyout() {
               <div className="prod-fly-col-head" style={{color: plane.hue}}>{planeLabels[g]}</div>
               <div className="prod-fly-items">
                 {list.map(p => (
-                  <a key={p.id} href={`#${p.id}`} className="prod-fly-item">
+                  <a key={p.id} href={`#${p.id}`} className="prod-fly-item" onClick={onPick}>
                     <span className="prod-fly-name">{p.name}</span>
                     <span className="prod-fly-tag">{tp(p.id, "tag")}</span>
                   </a>
@@ -60,7 +60,7 @@ function NavProducts({ label }) {
          onMouseEnter={() => setOpen(true)}
          onMouseLeave={() => setOpen(false)}>
       <a href="#matrix">{label}</a>
-      {open && <ProductFlyout />}
+      {open && <ProductFlyout onPick={() => setOpen(false)} />}
     </div>
   );
 }
@@ -69,7 +69,7 @@ function TopNav() {
   const { t, lang, setLang } = useContext(window.LangContext);
   return (
     <header className="topnav">
-      <div className="brand">
+      <a href="#top" className="brand" style={{textDecoration:"none", color:"inherit"}}>
         <span className="brand-mark">
           <svg viewBox="0 0 24 24" width="22" height="22">
             <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.4" />
@@ -78,7 +78,7 @@ function TopNav() {
           </svg>
         </span>
         <span className="brand-text"><span className="brand-num">42</span>Star</span>
-      </div>
+      </a>
       <nav className="nav-links">
         <a href="#vision">{t("nav_vision")}</a>
         <a href="#embodied">{t("nav_embodied")}</a>
@@ -87,6 +87,7 @@ function TopNav() {
         <a href="#manifesto">{t("nav_manifesto")}</a>
         <a href="#plans">{t("nav_plans")}</a>
         <a href="#download">{t("nav_download")}</a>
+        <a href="/support/">{t("nav_support")}</a>
       </nav>
       <div className="nav-right">
         <LangSwitcher lang={lang} setLang={setLang} />
@@ -98,9 +99,9 @@ function TopNav() {
 
 function LangSwitcher({ lang, setLang }) {
   const opts = [
+    { v: "en",    l: "EN"   },
     { v: "zh-CN", l: "简中" },
     { v: "zh-TW", l: "繁中" },
-    { v: "en",    l: "EN"   },
   ];
   return (
     <div className="lang-switch" role="tablist" aria-label="Language">
@@ -140,14 +141,14 @@ function Hero() {
           <div className="tag"><span className="dot"></span>SYS · ONLINE</div>
           <div className="boot">
             <BootLine delay={0}><span className="mute">$</span> 42star --boot</BootLine>
-            <BootLine delay={400}><span className="cyan">✓</span> {t("h_boot1")} <span className="mute">… 0.042s</span></BootLine>
-            <BootLine delay={800}><span className="cyan">✓</span> {t("h_boot2")} <span className="mute">… 0.018s</span></BootLine>
-            <BootLine delay={1200}><span className="cyan">✓</span> {t("h_boot3")} <span className="mute">… 0.011s</span></BootLine>
+            <BootLine delay={400}><span className="cyan">✓</span> {t("h_boot1")} <span className="mute">… ready</span></BootLine>
+            <BootLine delay={800}><span className="cyan">✓</span> {t("h_boot2")} <span className="mute">… local-first</span></BootLine>
+            <BootLine delay={1200}><span className="cyan">✓</span> {t("h_boot3")} <span className="mute">… unified</span></BootLine>
             <BootLine delay={1600}><span className="amber">⟳</span> {t("h_boot4")}<span className="caret"></span></BootLine>
           </div>
           <div className="hero-clock mono dim">
-            <div>LOCAL · {stamp}</div>
-            <div>OBSERVATORY · 42°N 116°E</div>
+            <div>UTC · {stamp}</div>
+            <div>42STAR AI, INC. · DELAWARE, US</div>
           </div>
         </aside>
 
@@ -177,14 +178,14 @@ function Hero() {
             {sub[0]}<span className="cyan">{sub[1]}</span><span className="serif" style={{color:"var(--amber)"}}>{sub[2]}</span>
           </p>
           <div className="hero-ctas">
-            <a className="cta" href="#constellation" style={{textDecoration:"none"}}>{t("h_cta1")}</a>
-            <a className="cta ghost" href="#manifesto" style={{textDecoration:"none"}}>{t("h_cta2")}</a>
+            <a className="cta" href="#matrix" style={{textDecoration:"none"}}>{t("h_cta1")}</a>
+            <a className="cta ghost" href="#download" style={{textDecoration:"none"}}>{t("h_cta2")}</a>
           </div>
 
           <div className="hero-stats">
             <Stat k={t("h_stat1")} v="2" sub={t("h_stat1s")} />
-            <Stat k={t("h_stat2")} v="9.4M" sub={t("h_stat2s")} tick />
-            <Stat k={t("h_stat3")} v="2.1M" sub={t("h_stat3s")} />
+            <Stat k={t("h_stat2")} v="100%" sub={t("h_stat2s")} />
+            <Stat k={t("h_stat3")} v="1" sub={t("h_stat3s")} />
             <Stat k={t("h_stat4")} v="4 × 2h" sub={t("h_stat4s")} />
           </div>
         </div>
@@ -196,17 +197,11 @@ function Hero() {
   );
 }
 
-function Stat({ k, v, sub, tick }) {
-  const [val, setVal] = useState(v);
-  useEffect(() => {
-    if (!tick) return;
-    const i = setInterval(() => { const n = 9 + Math.random() * 1.5; setVal(n.toFixed(1) + "M"); }, 1400);
-    return () => clearInterval(i);
-  }, [tick]);
+function Stat({ k, v, sub }) {
   return (
     <div className="stat">
       <div className="stat-k mono upper">{k}</div>
-      <div className="stat-v">{val}</div>
+      <div className="stat-v">{v}</div>
       <div className="stat-sub mono">{sub}</div>
     </div>
   );

@@ -1,12 +1,14 @@
-// === Embodied & Ambient AI section ===
+// === Multi-Surface Roadmap section ===
 
 function Embodied() {
   const { t } = React.useContext(window.LangContext);
+  const stages = t("eb_stages") || {};
+  const plats = t("eb_plats") || {};
   const planes = [
-    { k: "body",  code: "EM-01", color: "var(--cyan)",   units: "12,840", qps: "—",      glyph: <HumanoidGlyph/>,    nodes: ["Humanoid", "Quadruped", "Workcell arm", "Service bot"] },
-    { k: "wear",  code: "EM-02", color: "var(--amber)",  units: "2.1M",   qps: "94K",    glyph: <GlassesGlyph/>,     nodes: ["AR glasses", "Earpiece", "Ring", "Patch"] },
-    { k: "home",  code: "EM-03", color: "var(--violet)", units: "480K",   qps: "1.2M",   glyph: <RoomGlyph/>,        nodes: ["Smart wall", "Desk surface", "Ambient lamp", "ClawLego desk"] },
-    { k: "cloud", code: "EM-04", color: "var(--cyan)",   units: "42",     qps: "9.4M",   glyph: <CloudGlyph/>,       nodes: ["Inference cluster", "Public inference", "Edge POP", "Standard registry"] },
+    { k: "home",  code: "SF-01", color: "var(--cyan)",   glyph: <RoomGlyph/>,     nodes: ["ClawLego macOS", "Local workspaces", "Portable USB edition", "File-first context"] },
+    { k: "cloud", code: "SF-02", color: "var(--amber)",  glyph: <CloudGlyph/>,    nodes: ["Lumi iOS app", "Unified 42Star account", "Voice & daily capture", "Task handoff"] },
+    { k: "wear",  code: "SF-03", color: "var(--violet)", glyph: <GlassesGlyph/>,  nodes: ["Audio companions", "Quick voice capture", "Ambient prompts", "Hands-free triggers"] },
+    { k: "body",  code: "SF-04", color: "var(--cyan)",   glyph: <HumanoidGlyph/>, nodes: ["Portable agent identity", "Spatial interfaces", "Local device runtime", "Open hardware specs"] },
   ];
   return (
     <section className="embodied" id="embodied">
@@ -23,20 +25,15 @@ function Embodied() {
               <text y="2" textAnchor="middle" fontFamily="Instrument Serif" fontStyle="italic" fontSize="9" fill="var(--bg-0)">42</text>
             </svg>
           </div>
-          {/* satellites placed around the rings */}
           {[
-            { c: "🦾", a: -85, r: 28, label: "Humanoid" },
-            { c: "🐕", a: -50, r: 27, label: "Quad" },
-            { c: "👓", a: -25, r: 35, label: "AR" },
-            { c: "💍", a:  10, r: 33, label: "Ring" },
-            { c: "🏠", a:  45, r: 38, label: "Home" },
-            { c: "💡", a:  75, r: 37, label: "Lamp" },
-            { c: "🛰", a: 115, r: 42, label: "POP" },
-            { c: "☁",  a: 160, r: 44, label: "Cloud" },
-            { c: "🚗", a: 200, r: 36, label: "Vehicle" },
-            { c: "📱", a: 235, r: 30, label: "Lumi" },
-            { c: "🎧", a: 270, r: 26, label: "Earpiece" },
-            { c: "🪞", a: 305, r: 33, label: "Mirror" },
+            { a: -70, r: 28, label: "ClawLego" },
+            { a: -25, r: 35, label: "USB" },
+            { a:  20, r: 30, label: "Files" },
+            { a:  75, r: 38, label: "Audio" },
+            { a: 135, r: 42, label: "Cloud" },
+            { a: 195, r: 30, label: "Lumi" },
+            { a: 245, r: 35, label: "Sync" },
+            { a: 305, r: 40, label: "Spatial" },
           ].map((s, i) => {
             const x = 50 + Math.cos(s.a * Math.PI / 180) * s.r;
             const y = 50 + Math.sin(s.a * Math.PI / 180) * s.r;
@@ -64,8 +61,8 @@ function Embodied() {
               {p.nodes.map(n => <li key={n} className="mono">{n}</li>)}
             </ul>
             <div className="emb-stats mono">
-              <div><span className="dim">{t("eb_units")}</span><b>{p.units}</b></div>
-              <div><span className="dim">{t("eb_qps")}</span><b>{p.qps}</b></div>
+              <div><span className="dim">{t("eb_stage_lbl")}</span><b>{stages[p.k] || "—"}</b></div>
+              <div><span className="dim">{t("eb_plat_lbl")}</span><b>{plats[p.k] || "—"}</b></div>
             </div>
           </article>
         ))}

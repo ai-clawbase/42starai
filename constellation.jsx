@@ -1,19 +1,19 @@
 // === Product constellation — interactive star map ===
 
 function Constellation() {
-  const { t } = React.useContext(window.LangContext);
+  const { t, lang } = React.useContext(window.LangContext);
   const [active, setActive] = React.useState(null);
   const [hover, setHover] = React.useState(null);
   const products = window.PRODUCTS;
   const planes = window.PLANES;
-  const tp = (id, k) => (window.TP[id] && window.TP[id][window.__LANG__] && window.TP[id][window.__LANG__][k]) || "";
+  const tp = (id, k) => (window.TP[id] && window.TP[id][lang] && window.TP[id][lang][k]) || "";
 
   const edges = [
     ["clawlego", "lumi"],
   ];
   const byId = Object.fromEntries(products.map(p => [p.id, p]));
   const cur = active ? byId[active] : (hover ? byId[hover] : null);
-  const planeLabels = window.PLANE_LABELS[window.__LANG__] || window.PLANE_LABELS["zh-CN"];
+  const planeLabels = window.PLANE_LABELS[lang] || window.PLANE_LABELS["en"];
 
   return (
     <section className="constellation" id="constellation">
@@ -90,8 +90,16 @@ function Constellation() {
               <h3 className="serif">{cur.name}</h3>
               <div className="mono dim" style={{marginTop: -8, marginBottom: 16, fontSize: 12}}>{tp(cur.id, "tag")}</div>
               <p>{tp(cur.id, "pitch")}</p>
-              <div className="const-stat mono">{cur.stat}</div>
-              <button className="cta" style={{marginTop: 16}}>{t("cn_open")} {cur.name} →</button>
+              <div className="const-stat mono">{tp(cur.id, "stat")}</div>
+              <a
+                className="cta"
+                href={cur.href}
+                target={cur.external ? "_blank" : undefined}
+                rel={cur.external ? "noopener noreferrer" : undefined}
+                style={{display:"inline-block", marginTop: 16, textDecoration:"none"}}
+              >
+                {t("cn_open")} {cur.name} →
+              </a>
             </div>
           )}
         </aside>

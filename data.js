@@ -1,17 +1,17 @@
-// 42Star.ai — product registry
+// 42Star.ai — product registry (42Star AI, Inc.)
 const PRODUCTS = [
-  // ─── 桌面端 ─────────────────────────────────────────────────────
   {
     id: "clawlego", code: "CL-01", plane: "desktop", form: "desktop",
     name: "ClawLego",
-    stat: "macOS · U 盘便携版 · local-first",
+    href: "https://clawlego.com/#download",
+    external: true,
     coord: { x: 34, y: 42 },
   },
-  // ─── 手机端 ─────────────────────────────────────────────────────
   {
     id: "lumi", code: "LM-01", plane: "mobile", form: "mobile",
     name: "Lumi",
-    stat: "iPhone · one account",
+    href: "#download",
+    external: false,
     coord: { x: 66, y: 58 },
   },
 ];
@@ -21,5 +21,14 @@ const PLANES = {
   mobile:  { label: "Mobile",  hue: "var(--amber)", code: "M" },
 };
 
+const COMPANY = {
+  legalName: "42Star AI, Inc.",
+  jurisdiction: "Delaware Corporation · United States",
+  address: "131 Continental Dr, Suite 305, Newark, DE 19713, United States",
+  email: "support@42star.ai",
+  copyrightYear: "2026",
+};
+
 window.PRODUCTS = PRODUCTS;
 window.PLANES = PLANES;
+window.COMPANY = COMPANY;
